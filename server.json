@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-tradingview",
+  "title": "MCP for TradingView (your own account, beta)",
+  "description": "Your own TradingView account in AI agents: quotes, screener, news, price alerts, Pine Script.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-tradingview",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_tradingview"
+    }
+  ]
+}

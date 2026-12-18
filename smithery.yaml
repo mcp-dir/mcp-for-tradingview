@@ -1,0 +1,37 @@
+# Smithery configuration for MCP for TradingView
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_tradingview
+
+name: mcp-for-tradingview
+displayName: "MCP for TradingView"
+description: >
+  Conecte a sua própria conta TradingView ao Claude, ChatGPT, Cursor ou ao seu agente e peça em português: cotações e candles históricos, screeners, rating técnico, notícias, documentos e transcrições de resultados, calendário econômico, watchlists, alertas de preço e Pine Script (validar, rodar e fazer backtest). Você entra na tela da própria TradingView; exige plano pago da TradingView e segue os termos de uso pessoal dela. Apagar pede a sua confirmação. Hospedado: uma URL, nada para instalar, grátis na MCP.AI. Beta.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-tradingview
+repository: https://github.com/mcp-dir/mcp-for-tradingview
+
+tags:
+  - tradingview
+  - trading
+  - stocks
+  - crypto
+  - market-data
+  - screener
+  - pine-script
+  - technical-analysis
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_tradingview
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_tradingview/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
